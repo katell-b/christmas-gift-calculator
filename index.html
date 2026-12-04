@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Le calculateur de Noël 🎄</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="js/app.js"></script>
+</head>
+
+<body>
+
+<!-- Décorations de Noël -->
+    <div class="decorations-noel" aria-hidden="true">
+        <span class="deco-etoile etoile-1">✧</span>
+        <span class="deco-etoile etoile-2">✦</span>
+        <span class="deco-etoile etoile-3">✧</span>
+        <span class="deco-etoile etoile-4">✧</span>
+        <span class="deco-etoile etoile-5">✦</span>
+        <span class="deco-etoile etoile-6">✧</span>
+
+        <!-- Petits flocons de neige -->
+        <span class="flocon flocon-1"></span>
+        <span class="flocon flocon-2"></span>
+        <span class="flocon flocon-3"></span>
+        <span class="flocon flocon-4"></span>
+        <span class="flocon flocon-5"></span>
+        <span class="flocon flocon-6"></span>
+        <span class="flocon flocon-7"></span>
+        <span class="flocon flocon-8"></span>
+        <span class="flocon flocon-9"></span>
+        <span class="flocon flocon-10"></span>
+
+
+    </div>
+
+
+    <!-- PAGE D'ACCUEIL -->
+    <main id="accueil" class="page active">
+
+        <img
+    src="assets\images\sapin.png"
+    alt="Sapin de Noël décoré"
+    class="image-sapin"
+>
+
+        <p class="sous-titre">ÉDITION NOËL 2026</p>
+
+        <h1>Le calculateur de cadeaux</h1>
+
+        <div class="separateur-noel" aria-hidden="true">
+            <span></span>
+            <span class="separateur-etoile">✧</span>
+            <span></span>
+        </div>
+
+        <p class="description">
+            Tu ne sais pas quoi m'offrir pour Noël ?
+            Les lutins ont peut-être la réponse...
+        </p>
+
+        <button id="commencer" class="bouton-principal">
+            Découvrir mon destin 🎁
+        </button>
+
+        <p class="petite-note">
+            Une expérience hautement scientifique. Ou presque.
+        </p>
+
+    </main>
+
+<!-- Barre de progression du questionnaire -->
+<div id="progression-quiz" class="progression-quiz">
+    <div class="progression-etoiles">
+        <span class="etoile-progression">☆</span>
+        <span class="etoile-progression">☆</span>
+        <span class="etoile-progression">☆</span>
+        <span class="etoile-progression">☆</span>
+        <span class="etoile-progression">☆</span>
+    </div>
+
+    <p id="texte-progression">Étape 1 sur 5</p>
+</div>
+
+    <!-- PREMIÈRE QUESTION -->
+    <section id="quiz" class="page">
+
+        <p class="sous-titre">QUESTION 1 SUR 5</p>
+
+        <h2>Alors, on est qui tous les deux ? 💌</h2>
+
+        <p class="description">
+            Choisis la réponse qui décrit le mieux notre relation.
+        </p>
+
+        <div class="reponses">
+            <button class="bouton-reponse">Mon copain ❤️</button>
+            <button class="bouton-reponse">Ma meilleure amie 👯‍♀️</button>
+            <button class="bouton-reponse">Ma maman 🌷</button>
+            <button class="bouton-reponse">Mon papa 🎅</button>
+            <button class="bouton-reponse">Mon frère 🙄</button>
+            <button class="bouton-reponse">Ma tante préférée 💅</button>
+            <button class="bouton-reponse">Autre membre du cercle VIP ✨</button>
+        </div>
+
+        <button id="retour" class="bouton-retour">
+            ← Retour à l'accueil
+        </button>
+
+    </section>
+
+
+<!-- DEUXIÈME QUESTION -->
+<section id="question2" class="page">
+
+    <p class="sous-titre">QUESTION 2 SUR 5</p>
+
+    <h2>Ton QG du Père Noël se trouve où ? 🌍</h2>
+
+    <p class="description">
+        Promis, je ne te demanderai pas d'expédier
+        un colis à l'autre bout du monde !
+    </p>
+
+    <div class="reponses">
+        <button class="bouton-reponse" data-value="canada">
+            Au Canada 🍁
+        </button>
+
+        <button class="bouton-reponse" data-value="france">
+            En France 🥐
+        </button>
+    </div>
+
+    <button id="retour2" class="bouton-retour">
+        ← Question précédente
+    </button>
+
+</section>
+
+
+<!-- TROISIÈME QUESTION -->
+<section id="question3" class="page">
+
+    <p class="sous-titre">QUESTION 3 SUR 5</p>
+
+    <h2>À quel point comptes-tu me gâter ? 😇</h2>
+
+    <p class="description">
+        Attention, le comité des lutins prend
+        cette question très au sérieux.
+    </p>
+
+    <div class="conteneur-curseur">
+
+        <p id="message-generosite">
+            J'ai été sage, non ? 🎄
+        </p>
+         <p id="description-generosite">
+        Le juste milieu, c'est respectable.
+        </p>
+
+        <input
+            type="range"
+            id="curseur-generosite"
+            min="1"
+            max="5"
+            step="1"
+            value="3"
+        >
+
+        <div class="graduations">
+            <span>🎁 Raisonnable</span>
+            <span>👑 Royal</span>
+        </div>
+
+    </div>
+
+    <button id="continuer3" class="bouton-principal">
+        Continuer ✨
+    </button>
+
+    <button id="retour3" class="bouton-retour">
+        ← Question précédente
+    </button>
+
+</section>
+
+
+<!-- QUATRIÈME QUESTION -->
+<section id="question4" class="page">
+
+    <p class="sous-titre">QUESTION 4 SUR 5</p>
+
+    <h2>Quel est ton budget de lutin ? 💸</h2>
+
+    <p class="description">
+        Pas de pression, le comité des lutins
+        accepte tous les budgets ! ❤️
+    </p>
+
+    <div class="reponses">
+
+        <button class="bouton-reponse" data-value="petit">
+            <span class="titre-reponse">
+                Une petite attention 🌷
+            </span>
+            <span class="detail-reponse" data-cad="Moins de 30 $ CAD" data-eur="Mois de 20 €">
+                Moins de 30 $ 
+            </span>
+        </button>
+
+        <button class="bouton-reponse" data-value="moyen">
+            <span class="titre-reponse">
+                Un joli cadeau 🎁
+            </span>
+            <span class="detail-reponse" data-cad="30 à 60 $ CAD" data-eur="20 à 50 €">
+                30 à 60 $ CAD
+            </span>
+        </button>
+
+        <button class="bouton-reponse" data-value="grand">
+            <span class="titre-reponse">
+                On sort le grand jeu ✨
+            </span>
+            <span class="detail-reponse" data-cad="60 à 120 $ CAD" data-eur="50 à 100 €">
+                60 à 120 $ 
+            </span>
+        </button>
+
+        <button class="bouton-reponse" data-value="royal">
+            <span class="titre-reponse">
+                Le Père Noël a craqué 👑
+            </span>
+            <span class="detail-reponse" data-cad="Plus de 120 $ CAD" data-eur="Plus de 100 €">
+                Plus de 120 $ 
+            </span>
+        </button>
+
+        <button id="option-participation" class="bouton-reponse" data-value="participation">
+            <span class="titre-reponse">
+                Je participe à un gros cadeau 💌
+            </span>
+            <span class="detail-reponse">
+                Montant libre
+            </span>
+        </button>
+
+    </div>
+
+    <button id="retour4" class="bouton-retour">
+        ← Question précédente
+    </button>
+
+</section>
+
+<!-- CINQUIÈME QUESTION -->
+<section id="question5" class="page">
+
+    <p class="sous-titre">QUESTION 5 SUR 5</p>
+
+    <h2>Quel genre de Père Noël es-tu ? 🎅</h2>
+
+    <p class="description">
+        Dernière question avant le verdict
+        officiel du comité des lutins !
+    </p>
+
+    <div class="reponses">
+
+        <button class="bouton-reponse" data-value="pratique">
+            <span class="titre-reponse">
+                Le Père Noël pratique 🛍️
+            </span>
+            <span class="detail-reponse">
+                Un cadeau utile, pour ma vie d'adulte xD !
+            </span>
+        </button>
+
+        <button class="bouton-reponse" data-value="plaisir">
+            <span class="titre-reponse">
+                Le Père Noël généreux 💖
+            </span>
+            <span class="detail-reponse">
+                Un petit luxe que je ne m'offrirais pas.
+            </span>
+        </button>
+
+        <button class="bouton-reponse" data-value="experience">
+            <span class="titre-reponse">
+                Le Père Noël aventurier 🧁
+            </span>
+            <span class="detail-reponse">
+                Des souvenirs plutôt que des objets !
+            </span>
+        </button>
+
+        <button class="bouton-reponse" data-value="surprise">
+            <span class="titre-reponse">
+                Le Père Noël imprévisible 🎲
+            </span>
+            <span class="detail-reponse">
+                Je laisse les lutins décider !
+            </span>
+        </button>
+
+    </div>
+
+    <button id="retour5" class="bouton-retour">
+        ← Question précédente
+    </button>
+
+</section>
+
+<!-- PAGE DE RÉSULTAT -->
+
+<!-- PAGE DE RÉSULTAT -->
+<section id="resultat" class="page">
+
+    <p class="sous-titre">
+        ✦ LE VERDICT DES LUTINS ✦
+    </p>
+
+    <h2>Ta sélection de Noël 🎁</h2>
+
+    <p class="description">
+        Après une analyse extrêmement sérieuse,
+        voici les trois cadeaux sélectionnés
+        spécialement pour toi !
+    </p>
+
+    <!-- MOODBOARD -->
+    <div id="moodboard" class="moodboard">
+
+        <!-- Les trois cadeaux seront ajoutés
+             automatiquement par JavaScript -->
+
+    </div>
+
+    <p class="petite-note">
+        Clique sur un cadeau pour en savoir plus ✨
+    </p>
+
+    <!-- BOUTONS -->
+    <button id="relancer" class="bouton-principal">
+        Relancer les lutins 🎲
+    </button>
+
+    <button id="recommencer" class="bouton-retour">
+        ↻ Recommencer le questionnaire
+    </button>
+
+</section>
+
+<!-- FENÊTRE DE DÉTAILS DU CADEAU -->
+<div id="fenetre-cadeau" class="modal-cache">
+
+    <div class="modal-contenu"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="modal-nom">
+
+        <!-- Bouton pour fermer -->
+        <button
+            id="fermer-modal"
+            class="fermer-modal"
+            type="button"
+            aria-label="Fermer la fiche cadeau"
+        >
+            ×
+        </button>
+
+        <!-- Image du cadeau -->
+        <img
+            id="modal-image"
+            src="assets/images/cadeau-placeholder.png"
+            alt=""
+        >
+
+        <!-- Informations -->
+        <div class="modal-informations">
+
+            <h2 id="modal-nom"></h2>
+
+            <p id="modal-description"></p>
+
+            <p class="modal-budget">
+                Budget indicatif :
+                <strong id="modal-prix"></strong>
+            </p>
+
+            <!-- Lien d'achat -->
+            <a
+                id="modal-lien"
+                class="bouton-modal"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Voir mes inspirations ↗
+            </a>
+
+            <!-- Bon cadeau France -->
+            <button
+                id="modal-bon"
+                class="bouton-modal bouton-bon"
+                type="button"
+            >
+                Créer un bon cadeau 💌
+            </button>
+
+            <p id="modal-note" class="modal-note">
+                Une participation du montant de ton choix,
+                à offrir même depuis la France !
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- GÉNÉRATEUR DE BON CADEAU -->
+<div id="fenetre-bon" class="modal-cache">
+
+    <div class="bon-contenu"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="titre-bon">
+
+        <button
+            id="fermer-bon"
+            class="fermer-modal"
+            type="button"
+            aria-label="Fermer le bon cadeau"
+        >
+            ×
+        </button>
+
+        <h2 id="titre-bon">Crée ton bon de Noël 💌</h2>
+
+        <p class="bon-introduction">
+            Personnalise ton petit cadeau et
+            télécharge-le pour me l'envoyer !
+        </p>
+
+        <!-- FORMULAIRE -->
+        <div class="formulaire-bon">
+
+            <label for="bon-prenom">
+                De la part de :
+            </label>
+            <input
+                type="text"
+                id="bon-prenom"
+                placeholder="Ton prénom"
+                maxlength="40"
+            >
+
+            <label for="bon-montant">
+                Montant de la participation :
+            </label>
+            <input
+                type="number"
+                id="bon-montant"
+                placeholder="Facultatif"
+                min="1"
+                max="100000"
+                step="0.01"
+            >
+
+            <label for="bon-message">
+                Un petit mot doux :
+            </label>
+            <textarea
+                id="bon-message"
+                rows="3"
+                maxlength="140"
+                placeholder="Un message pour accompagner ton cadeau..."
+            ></textarea>
+
+        </div>
+
+        <!-- APERÇU DU BON -->
+        <div class="apercu-bon">
+
+            <p>✨ Aperçu de ton bon</p>
+
+            <canvas
+                id="canvas-bon"
+                width="900"
+                height="1100"
+                role="img"
+                aria-label="Aperçu du bon cadeau personnalisé"
+            ></canvas>
+
+        </div>
+
+        <!-- TÉLÉCHARGEMENT -->
+        <button
+            id="telecharger-bon"
+            class="bouton-principal"
+            type="button"
+        >
+            Télécharger mon bon 🎁
+        </button>
+
+        <p class="note-bon">
+            Le bon est symbolique : aucun paiement
+            n'est effectué sur ce site.
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>

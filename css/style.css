@@ -1,0 +1,1095 @@
+
+
+/* ==================================
+   1. COULEURS ET STYLE GÉNÉRAL
+================================== */
+
+:root {
+    --vert: #194D36;
+    --vert-fonce: #103B2A;
+    --creme: #FFF7E8;
+    --dore: #E8CA83;
+    --rouge: #A83F3B;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    background: var(--vert);
+    color: var(--creme);
+
+    font-family: Georgia, serif;
+    text-align: center;
+}
+
+/* ==================================
+   2. GESTION DES PAGES
+================================== */
+
+.page {
+    display: none;
+    min-height: 100vh;
+    padding: 40px 22px;
+
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.page.active {
+    display: flex;
+}
+
+
+/* ==================================
+   IMAGE DU SAPIN
+================================== */
+
+.image-sapin {
+    width: 300px;
+    max-width: 100%;
+    height: auto;
+
+    object-fit: contain;
+
+    margin-bottom: 20px;
+}
+
+/* ==================================
+   3. TEXTES
+================================== */
+
+.sous-titre {
+    color: var(--dore);
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+h1 {
+    max-width: 650px;
+    font-size: clamp(38px, 7vw, 70px);
+    line-height: 1.1;
+    margin: 20px 0;
+}
+
+h2 {
+    font-size: clamp(28px, 5vw, 42px);
+    margin: 20px 0;
+}
+
+.description {
+    max-width: 450px;
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 35px;
+}
+
+.petite-note {
+    margin-top: 25px;
+    color: var(--dore);
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+}
+
+.reponses {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+
+    width: 100%;
+    max-width: 450px;
+}
+
+/* ==================================
+   4. BOUTONS
+================================== */
+
+button {
+    font-family: Arial, sans-serif;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.bouton-principal {
+    background: var(--creme);
+    color: var(--vert);
+    border: none;
+    border-radius: 30px;
+
+    padding: 17px 35px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.bouton-principal:hover {
+    background: var(--dore);
+    transform: translateY(-3px);
+}
+
+
+.bouton-reponse {
+    background: var(--creme);
+    color: var(--vert-fonce);
+
+    border: 1px solid var(--dore);
+    border-radius: 50px;
+
+    padding: 18px 25px;
+    font-size: 16px;
+    font-weight: 500;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.bouton-reponse:hover {
+    background: var(--dore);
+    border-color: var(--creme);
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+.bouton-reponse:focus-visible {
+    outline: 3px solid var(--dore);
+    outline-offset: 4px;
+}
+
+
+.bouton-retour {
+    background: transparent;
+    color: var(--creme);
+    border: none;
+
+    margin-top: 35px;
+    font-size: 14px;
+    text-decoration: underline;
+}
+
+/* Réponse précédemment choisie */
+.bouton-reponse.selectionne {
+    background: var(--dore);
+    border-color: var(--creme);
+    font-weight: bold;
+}
+
+/* ==================================
+   5. RESPONSIVE MOBILE
+================================== */
+
+@media (max-width: 500px) {
+        .page {
+        padding: 30px 20px;
+    }
+}
+
+.image-sapin {
+    animation: apparitionSapin 1s ease-out;
+}
+
+@keyframes apparitionSapin {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .image-sapin {
+        animation: none;
+    }
+}
+
+/* ==================================
+   6. CURSEUR DE GÉNÉROSITÉ
+================================== */
+
+.conteneur-curseur {
+    width: 100%;
+    max-width: 450px;
+    margin-bottom: 35px;
+}
+
+
+.messages-generosite {
+    min-height: 100px;
+    margin-bottom: 30px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#message-generosite {
+    font-size: 23px;
+    color: var(--dore);
+    font-style: italic;
+    margin: 0 0 10px 0;
+}
+
+#description-generosite {
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    color: var(--creme);
+    opacity: 0.85;
+    line-height: 1.5;
+    margin: 0;
+}
+
+#curseur-generosite {
+    width: 100%;
+    accent-color: var(--dore);
+    cursor: pointer;
+}
+
+.graduations {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: var(--creme);
+}
+
+/* Espacement du bouton Continuer */
+#continuer3 {
+    margin-top: 10px;
+}
+
+
+/* ==================================
+   7. RÉPONSES AVEC DESCRIPTION
+================================== */
+
+.titre-reponse {
+    display: block;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.detail-reponse {
+    display: block;
+    font-size: 13px;
+    font-weight: 400;
+    opacity: 0.75;
+}
+
+/* ==================================
+   8. PAGE DE RÉSULTAT
+================================== */
+
+#resultat {
+    background: var(--vert-fonce);
+}
+
+#resultat h2 {
+    color: var(--dore);
+    max-width: 650px;
+    line-height: 1.2;
+}
+
+#resultat .description {
+    max-width: 500px;
+}
+/* Masquer un élément selon les réponses */
+.cache {
+    display: none !important;
+}
+
+/* ==================================
+   9. MOODBOARD DE NOËL
+================================== */
+
+.moodboard {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+
+    width: 100%;
+    max-width: 650px;
+
+    margin: 10px 0 20px;
+}
+
+/* Cartes cadeaux */
+.carte-cadeau {
+    position: relative;
+    overflow: hidden;
+
+    border: 2px solid var(--dore);
+    border-radius: 22px;
+
+    background: var(--creme);
+    padding: 0;
+
+    width: 100%;
+    min-width: 0;
+
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+/* Premier cadeau : grande carte */
+.carte-cadeau:first-child {
+    grid-column: 1 / -1;
+}
+
+/* Images */
+.carte-cadeau img {
+    display: block;
+
+    width: 100%;
+    height: 190px;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+.carte-cadeau:first-child img {
+    height: 250px;
+}
+
+/* Nom directement sur l'image */
+.nom-cadeau {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    padding: 25px 12px 15px;
+
+    background: linear-gradient(
+        transparent,
+        rgba(16, 59, 42, 0.95)
+    );
+
+    color: var(--creme);
+    font-family: Georgia, serif;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.carte-cadeau:first-child .nom-cadeau {
+    font-size: 24px;
+}
+
+/* Effet au survol */
+.carte-cadeau:hover {
+    transform: translateY(-5px);
+
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+}
+
+.carte-cadeau:focus-visible {
+    outline: 3px solid var(--dore);
+    outline-offset: 4px;
+}
+
+/* Boutons de la page résultat */
+#relancer {
+    margin-top: 15px;
+}
+
+/* Adaptation aux petits écrans */
+@media (max-width: 500px) {
+
+    .moodboard {
+        gap: 10px;
+    }
+
+    .carte-cadeau img {
+        height: 150px;
+    }
+
+    .carte-cadeau:first-child img {
+        height: 210px;
+    }
+
+    .nom-cadeau {
+        font-size: 14px;
+        padding: 20px 8px 12px;
+    }
+
+    .carte-cadeau:first-child .nom-cadeau {
+        font-size: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .carte-cadeau {
+        transition: none;
+    }
+}
+
+/* ==================================
+   10. FENÊTRE DE DÉTAILS CADEAU
+================================== */
+
+/* Fenêtre masquée par défaut */
+.modal-cache {
+    display: none;
+}
+
+/* Fond sombre derrière la fenêtre */
+.modal-visible {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.65);
+}
+
+/* Contenu principal */
+.modal-contenu {
+    position: relative;
+
+    width: 100%;
+    max-width: 500px;
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    background: var(--creme);
+    color: var(--vert-fonce);
+
+    border-radius: 25px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+
+    text-align: left;
+}
+
+/* Bouton de fermeture */
+.fermer-modal {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 2;
+
+    width: 38px;
+    height: 38px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: var(--creme);
+    color: var(--vert-fonce);
+
+    font-size: 26px;
+    cursor: pointer;
+}
+
+/* Image complète dans la fiche cadeau */
+#modal-image {
+    display: block;
+
+    width: calc(100% - 40px);
+    height: auto;
+    max-height: 65vh;
+
+    object-fit: contain;
+
+    margin: 20px auto 0;
+
+    border-radius: 15px;
+    background: var(--creme);
+}
+
+
+/* Texte et informations */
+.modal-informations {
+    padding: 25px;
+}
+
+#modal-nom {
+    font-size: 28px;
+    margin: 0 0 15px;
+    color: var(--vert-fonce);
+}
+
+#modal-description {
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.modal-budget {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* Boutons */
+.bouton-modal {
+    display: block;
+    width: 100%;
+
+    padding: 15px 20px;
+    margin-top: 12px;
+
+    border: none;
+    border-radius: 40px;
+
+    background: var(--vert);
+    color: var(--creme);
+
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.bouton-modal:hover {
+    background: var(--vert-fonce);
+}
+
+.bouton-bon {
+    background: transparent;
+    color: var(--vert);
+    border: 1px solid var(--vert);
+}
+
+.bouton-bon:hover {
+    background: var(--dore);
+}
+
+.modal-note {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    line-height: 1.5;
+
+    text-align: center;
+    margin-top: 12px;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+
+    .modal-visible {
+        padding: 12px;
+    }
+
+    .modal-informations {
+        padding: 20px;
+    }
+}
+
+/* ==================================
+   11. GÉNÉRATEUR DE BON CADEAU
+================================== */
+
+/* Fenêtre principale */
+.bon-contenu {
+    position: relative;
+
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+
+    padding: 30px;
+
+    background: var(--creme);
+    color: var(--vert-fonce);
+
+    border-radius: 25px;
+
+    text-align: center;
+
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+}
+
+/* Titre */
+#titre-bon {
+    font-size: 28px;
+    margin: 15px 0;
+}
+
+.bon-introduction {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+/* Formulaire */
+.formulaire-bon {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    text-align: left;
+}
+
+.formulaire-bon label {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+
+    margin-top: 10px;
+}
+
+.formulaire-bon input,
+.formulaire-bon textarea {
+    width: 100%;
+
+    padding: 13px 16px;
+
+    border: 1px solid var(--dore);
+    border-radius: 15px;
+
+    background: #FFFFFF;
+    color: var(--vert-fonce);
+
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+}
+
+.formulaire-bon textarea {
+    resize: vertical;
+}
+
+.formulaire-bon input:focus,
+.formulaire-bon textarea:focus {
+    outline: 2px solid var(--vert);
+    outline-offset: 2px;
+}
+
+/* Aperçu */
+.apercu-bon {
+    margin: 30px 0 20px;
+}
+
+.apercu-bon p {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+#canvas-bon {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    border-radius: 15px;
+    border: 1px solid var(--dore);
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Bouton de téléchargement */
+#telecharger-bon {
+    width: 100%;
+}
+
+/* Petite note */
+.note-bon {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    line-height: 1.5;
+
+    margin-top: 20px;
+    opacity: 0.7;
+}
+
+/* Adaptation mobile */
+@media (max-width: 500px) {
+
+    .bon-contenu {
+        padding: 20px;
+    }
+
+    #titre-bon {
+        font-size: 24px;
+    }
+
+}
+/* Cadrage particulier du tailleur */
+.carte-cadeau img[src*="tailleur-set"] {
+    object-position: center 30%;
+}
+
+/* ==================================
+   PROGRESSION DU QUESTIONNAIRE
+================================== */
+
+.progression-quiz {
+    display: none;
+    max-width: 450px;
+    margin: 0 auto 25px;
+    text-align: center;
+}
+
+.progression-quiz.visible {
+    display: block;
+}
+
+.progression-etoiles {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+}
+
+.etoile-progression {
+    color: rgba(232, 202, 131, 0.3);
+    font-size: 25px;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.etoile-progression.active {
+    color: var(--dore);
+    transform: scale(1.12);
+}
+
+#texte-progression {
+    margin-top: 8px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--dore);
+}
+
+/* ==================================
+   ANIMATION DES PAGES
+================================== */
+
+.page.active {
+    animation: apparitionPage 0.80s ease-out both;
+}
+
+@keyframes apparitionPage {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Respecter les préférences d'accessibilité */
+@media (prefers-reduced-motion: reduce) {
+    .page.active {
+        animation: none;
+    }
+}
+
+/* ==================================
+   ANIMATIONS DU MOODBOARD
+================================== */
+
+/* Apparition progressive des cadeaux */
+.carte-cadeau {
+    animation: apparitionCadeau 0.6s ease-out both;
+}
+
+/* Première carte */
+.carte-cadeau:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+/* Deuxième carte */
+.carte-cadeau:nth-child(2) {
+    animation-delay: 0.25s;
+}
+
+/* Troisième carte */
+.carte-cadeau:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes apparitionCadeau {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Effet sur la photo au survol */
+.carte-cadeau img {
+    transition: transform 0.4s ease;
+}
+
+@media (hover: hover) {
+    .carte-cadeau:hover img {
+        transform: scale(1.04);
+    }
+}
+
+/* Désactiver les animations si nécessaire */
+@media (prefers-reduced-motion: reduce) {
+    .carte-cadeau {
+        animation: none;
+    }
+
+    .carte-cadeau img {
+        transition: none;
+    }
+}
+
+/* ==================================
+   PETITES ÉTOILES DÉCORATIVES
+================================== */
+
+.decorations-noel {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.deco-etoile {
+    position: absolute;
+    color: var(--dore);
+    opacity: 0.65;
+    animation: scintillement 4s ease-in-out infinite;
+}
+
+/* Positions des étoiles */
+.etoile-1 {
+    top: 12%;
+    left: 8%;
+    font-size: 25px;
+}
+
+.etoile-2 {
+    top: 25%;
+    right: 9%;
+    font-size: 14px;
+    animation-delay: 1s;
+}
+
+.etoile-3 {
+    top: 48%;
+    left: 5%;
+    font-size: 19px;
+    animation-delay: 2s;
+}
+
+.etoile-4 {
+    top: 65%;
+    right: 7%;
+    font-size: 28px;
+    animation-delay: 0.5s;
+}
+
+.etoile-5 {
+    bottom: 12%;
+    left: 12%;
+    font-size: 13px;
+    animation-delay: 1.5s;
+}
+
+.etoile-6 {
+    bottom: 6%;
+    right: 15%;
+    font-size: 20px;
+    animation-delay: 2.5s;
+}
+
+/* Scintillement très doux */
+@keyframes scintillement {
+    0%, 100% {
+        opacity: 0.3;
+        transform: scale(0.9);
+    }
+
+    50% {
+        opacity: 0.85;
+        transform: scale(1.15);
+    }
+}
+
+/* ==================================
+   NEIGE DISCRÈTE
+================================== */
+
+.flocon {
+    position: absolute;
+    top: -15px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--creme);
+    opacity: 0;
+    animation: neigeDouce 15s linear infinite;
+}
+
+.flocon-1 {
+    left: 15%;
+    animation-delay: 0s;
+}
+
+.flocon-2 {
+    left: 32%;
+    animation-delay: 4s;
+    width: 3px;
+    height: 3px;
+}
+
+.flocon-3 {
+    left: 52%;
+    animation-delay: 8s;
+}
+
+.flocon-4 {
+    left: 68%;
+    animation-delay: 2s;
+    width: 4px;
+    height: 4px;
+}
+
+.flocon-5 {
+    left: 85%;
+    animation-delay: 6s;
+}
+
+.flocon-6 {
+    left: 95%;
+    animation-delay: 11s;
+    width: 3px;
+    height: 3px;
+}
+
+/* Quatre flocons supplémentaires */
+
+.flocon-7 {
+    left: 8%;
+    animation-delay: 3s;
+    animation-duration: 18s;
+    width: 4px;
+    height: 4px;
+}
+
+.flocon-8 {
+    left: 42%;
+    animation-delay: 9s;
+    animation-duration: 13s;
+    width: 3px;
+    height: 3px;
+}
+
+.flocon-9 {
+    left: 76%;
+    animation-delay: 5s;
+    animation-duration: 17s;
+    width: 5px;
+    height: 5px;
+}
+
+.flocon-10 {
+    left: 90%;
+    animation-delay: 12s;
+    animation-duration: 14s;
+    width: 3px;
+    height: 3px;
+}
+
+
+@keyframes neigeDouce {
+    0% {
+        transform: translateY(-10px);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.45;
+    }
+
+    90% {
+        opacity: 0.45;
+    }
+
+    100% {
+        transform: translateY(105vh);
+        opacity: 0;
+    }
+}
+
+/* ==================================
+   SÉPARATEUR DORÉ
+================================== */
+
+.separateur-noel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 18px auto 24px;
+}
+
+.separateur-noel span:first-child,
+.separateur-noel span:last-child {
+    width: 55px;
+    height: 1px;
+    background: var(--dore);
+    opacity: 0.65;
+}
+
+.separateur-etoile {
+    color: var(--dore);
+    font-size: 22px;
+    line-height: 1;
+}
+
+/* Décorations plus discrètes sur téléphone */
+@media (max-width: 600px) {
+    .deco-etoile {
+        opacity: 0.35;
+        font-size: 15px;
+    }
+
+    .flocon {
+        width: 3px;
+        height: 3px;
+    }
+}
+
+/* Réduire les animations si demandé */
+@media (prefers-reduced-motion: reduce) {
+    .deco-etoile,
+    .flocon {
+        animation: none;
+    }
+
+    .flocon {
+        display: none;
+    }
+}
