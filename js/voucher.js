@@ -127,7 +127,7 @@ export function dessinerBon(
 
         // Afficher la devise appropriée
         const montantFormate =
-            devise === "CAD"
+            deviseBon === "CAD"
                 ? `${montantNumerique} $ CAD`
                 : `${montantNumerique} €`;
 
