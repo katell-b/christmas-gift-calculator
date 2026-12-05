@@ -585,10 +585,12 @@ function actualiserBon() {
         cadeauActuel,
         champPrenom.value,
         champMontant.value,
-        champMessage.value
+        champMessage.value,
+        deviseBon
     );
 
 }
+
 
 // Ouvrir le générateur
 modalBon.addEventListener("click", function() {
